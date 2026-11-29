@@ -10,13 +10,13 @@ TailPointer = -1
 
 
 def IsEmpty():
-    if TailPointer > -1:
-        return False
-    return True
+    if HeadPointer > TailPointer:
+        return True
+    return False
 
 
 def IsFull():
-    if TailPointer == 4:
+    if TailPointer == 7:
         return True
     return False
 
@@ -24,7 +24,7 @@ def IsFull():
 # Exercise 2
 def Enqueue(Data):
     global Queue, HeadPointer, TailPointer
-    if TailPointer == 4:
+    if IsFull():
         return False
     TailPointer = TailPointer + 1
     Queue[TailPointer] = Data
@@ -68,13 +68,10 @@ def Canteen(Commands):
     for x in Commands:
         if x == "serve":
             student = Dequeue()
-            if student == -1:
+            if student != -1:  # Only add if someone was actually served
                 List.append(student)
         else:
-            S = x.split(" ")
-            name = S[1]
-            Enqueue(name)
+          S = x.split(" ")
+          name = S[1]
+          Enqueue(name)
     return List
-
-print(Canteen(["join Bat", "join Anu", "serve", "join Saraa", "serve", "serve"]))
-print(Canteen(["serve", "join Bat"]))
