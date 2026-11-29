@@ -54,9 +54,9 @@ def ShowQueue():
     String = ""
     if IsEmpty() == True:
         return String
-    for x in range(HeadPointer,TailPointer+1):
+    for x in range(HeadPointer, TailPointer + 1):
         String = String + f"{Queue[x]} "
-    return String
+    return String.strip()
 
 
 # Exercise 5
